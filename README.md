@@ -3,7 +3,7 @@
 # LumaShow
 **Your Show. Your Choice.**
 
-Design a guest page for your home light display. Pick a theme, add a show, and rehearse the request queue on your computer.
+**Live controller beta testers welcome.** Build a guest page for your home lights and try a real IllumiBot show. No hardware? You can still test templates, previews, PIN recovery and the simulated queue.
 
 [Download the public beta](https://github.com/troybeck-ops/LumaShow-Releases/releases) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
@@ -17,7 +17,7 @@ Design a guest page for your home light display. Pick a theme, add a show, and r
 
 On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta release and expand **Assets**. Choose the installer for your computer. The automatic source archives contain only the downloads page and guides.
 
-**This unsigned beta runs in local simulation mode.** It cannot play physical shows. Keep tunnels and live hardware disconnected. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
+**Choose 0.9.0-beta.1 for live playback.** The older 0.8.0 beta supports simulation only. Both are unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
 
 ![Owner dashboard with the fictional Winter Lights show and a five-second queue test](images/dashboard.png)
 
@@ -26,6 +26,14 @@ On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta releas
 1. Store the owner PIN and recovery key separately. Sign in to the dashboard.
 2. In Overview, name your guest page, choose a template and add a title and duration.
 3. Save your first show, preview the page and run the five-second queue test.
+
+## Test an IllumiBot
+
+Use a supervised, non-looping show. Assign a webhook name to the saved show and paste its private POST address in Webhooks. Follow the [tester guide](START-HERE.md) to verify the device and start playback. Leave guest access off for the first test. No public domain or tunnel is required for owner playback.
+
+![Live playback controls before connecting a controller](images/live-controls.png)
+
+We tested the trigger flow with a local HTTPS simulator. [Tell us how your controller performed](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose), including successful tests.
 
 ## Privacy and terms
 

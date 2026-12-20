@@ -1,11 +1,11 @@
-# LumaShow 0.8.0-beta.1
+# LumaShow 0.9.0-beta.1 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
 
 ## Public beta quick start
 
 This preview lets you build a guest page and simulate a request on one
 computer. You do not need Node.js, a controller, a domain or webhook tokens.
-Keep the beta separate from your live installation. Use fictional content.
+It starts in simulation. Opting into live playback can start real shows.
 
 ### Install
 
@@ -44,12 +44,46 @@ profile so you may see previously saved content.
 Already have shows? Use **Experiences → Create an experience → Starting
 template → Christmas** to try the design in a new draft with an empty catalog.
 
-### What to skip
+### Live controller test · starts physical equipment
 
-**Cloudflare setup** explains Cloudflare for a separate server. **Webhooks**
-explains how to configure IllumiBot. Neither is required here. Do not
-connect a tunnel to this beta, enter real credentials or submit requests
-to a live site. A QR code may lead to a real website.
+This prerelease was exercised against a local HTTPS simulator. Physical
+IllumiBot playback still needs tester confirmation. Use a supervised test
+show with a known duration. Keep a way to stop it on the controller.
+Do not use this beta for safety-critical effects.
+
+1. In IllumiBot Point, choose the device and open Settings → Integrations
+   → Webhook Triggers. Create an enabled Run a show trigger for one
+   non-looping show. Copy its private POST address. Do not share it.
+2. On the same trusted network, open LumaShow → Experiences. Give the
+   saved show a unique webhook name such as WEBHOOK_OPENING. Check its
+   runtime in seconds and save. The name is a label, never the token.
+3. In Webhooks, choose that saved show mapping. Paste the entire HTTPS
+   POST address into the masked field and save. The app fills a blank
+   controller with the private IPv4 address and port. If they differ
+   from an existing assignment, check Controllers before proceeding.
+   Only the token goes into the encrypted credential vault.
+4. In Overview, select the show. Leave guest requests unchecked.
+   Choose Connect to IllumiBot. Verify the IP, port and SHA-256 certificate
+   fingerprint against the trusted device before approving. Cancel if
+   unsure. Connecting alone sends no show trigger.
+5. When the area is ready, choose Play selected show now and confirm.
+   Check the correct show starts once. A successful POST is not proof
+   the device played it. If there is an error, check the device before
+   retrying. The queue uses the saved duration plus a buffer.
+6. End live session to block future triggers. It cannot stop a show
+   already sent. Locking the dashboard leaves live mode active.
+   Restarting LumaShow returns to simulation.
+
+### Optional guest testing
+
+Only after owner playback works, save the guest hostname, set the location
+boundary and opening hours, check readiness and publish the experience.
+Reconnect with guest requests checked. Only that experience can receive
+requests. Follow Cloudflare setup in the dashboard. Use only the guest
+service at 127.0.0.1:8789, never the owner port or controller. Anyone
+able to submit an accepted request can start physical playback. Keep
+the computer awake and supervise the session. No tunnel is needed for
+owner-only testing.
 
 ### Report an issue
 
