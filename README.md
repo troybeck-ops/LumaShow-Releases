@@ -17,7 +17,7 @@
 
 On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta release and expand **Assets**. Choose the installer for your computer. The automatic source archives contain only the downloads page and guides.
 
-**Choose 0.9.0-beta.1 for live playback.** The older 0.8.0 beta supports simulation only. Both are unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
+**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Both are unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
 
 ![Owner dashboard with the fictional Winter Lights show and a five-second queue test](images/dashboard.png)
 
@@ -29,9 +29,13 @@ On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta releas
 
 ## Test an IllumiBot
 
-Use a supervised, non-looping show. Assign a webhook name to the saved show and paste its private POST address in Webhooks. Follow the [tester guide](START-HERE.md) to verify the device and start playback. Leave guest access off for the first test. No public domain or tunnel is required for owner playback.
+Use a supervised, non-looping show. In 0.9.0-beta.2, paste the private IllumiBot POST address directly into the show and save. The controller address and credential mapping are filled in automatically. In beta.1, use the Webhooks tab. Follow the [tester guide](START-HERE.md) to verify the device and start playback. Leave guest access off for the first test. No public domain or tunnel is required for owner playback.
 
-![Live playback controls before connecting a controller](images/live-controls.png)
+![Beta.2 show editor with a private POST address field](images/catalog.png)
+
+Under **Controllers**, select **Test connection** to check HTTPS without triggering a show. Open **Edit controller** only to change the saved device. The example below uses a fictional test device.
+
+![Beta.2 controller summary and connection test](images/controllers.png)
 
 We tested the trigger flow with a local HTTPS simulator. [Tell us how your controller performed](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose), including successful tests.
 

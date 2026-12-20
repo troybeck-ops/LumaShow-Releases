@@ -1,4 +1,4 @@
-# LumaShow 0.9.0-beta.1 · Live Controller Prerelease
+# LumaShow 0.9.0-beta.2 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
 
 ## Public beta quick start
@@ -54,14 +54,15 @@ Do not use this beta for safety-critical effects.
 1. In IllumiBot Point, choose the device and open Settings → Integrations
    → Webhook Triggers. Create an enabled Run a show trigger for one
    non-looping show. Copy its private POST address. Do not share it.
-2. On the same trusted network, open LumaShow → Experiences. Give the
-   saved show a unique webhook name such as WEBHOOK_OPENING. Check its
-   runtime in seconds and save. The name is a label, never the token.
-3. In Webhooks, choose that saved show mapping. Paste the entire HTTPS
-   POST address into the masked field and save. The app fills a blank
-   controller with the private IPv4 address and port. If they differ
-   from an existing assignment, check Controllers before proceeding.
-   Only the token goes into the encrypted credential vault.
+2. On the same trusted network, open Experiences → Show catalog.
+   Choose your show, paste its full HTTPS POST address, check its length
+   and save the experience. You can also paste it during first-show setup.
+   Leave the field blank on later edits to keep the saved connection.
+3. Open Controllers. The first address fills a blank device. Test
+   connection checks HTTPS without starting a show. If you have multiple
+   controllers, select one for the entire experience above the shows.
+   Use separate experiences for different controllers. Existing mappings
+   and token-only setup remain under Advanced webhook settings.
 4. In Overview, select the show. Leave guest requests unchecked.
    Choose Connect to IllumiBot. Verify the IP, port and SHA-256 certificate
    fingerprint against the trusted device before approving. Cancel if
