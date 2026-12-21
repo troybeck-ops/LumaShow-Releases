@@ -1,4 +1,4 @@
-# LumaShow 0.9.0-beta.7 · Live Controller Prerelease
+# LumaShow 0.9.0-beta.8 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
 
 ## Public beta quick start
@@ -16,7 +16,7 @@ It starts in simulation. Opting into live playback can start real shows.
 - **Windows** — Open the combined setup EXE for x64 or ARM64. Follow
   the installer, then open **LumaShow Beta** from Start.
 
-Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. If your operating system blocks the app,
+Mac builds are ad hoc signed without notarization. Windows Setup is unsigned. If your operating system blocks the app,
 leave protections in place and report the exact message. If upgrading,
 quit the old beta first. Back up existing work. Older betas share the beta
 profile so you may see previously saved content.
@@ -27,9 +27,9 @@ profile so you may see previously saved content.
    a password manager or secure location. On an older profile, use
    **Security → Generate new recovery key** if prompted.
 2. Confirm the installation name and time zone. Finish setup and sign in.
-3. Open **Controllers** and enter the device address and port. Save and test the connection. For simulation you can skip this step.
-4. In **Experiences**, choose an experience or create one with a starting template. Under **Shows**, select **Add Show**, enter a title and duration and save the experience. You can preview before publishing.
-5. In **Overview**, select **Run 5-second queue test**. Look for the
+3. Open **Controllers** and enter the device address and port. Save and test the connection. Check the device fingerprint before you approve it. For simulation you can skip this step.
+4. In **Experiences**, choose an experience or create one with a starting template. Under **Shows**, select **Add Show**, enter a title and duration, choose artwork if desired and select **Save Show**. Use **Edit** or **Delete** beside a saved show to manage it. You can preview before publishing.
+5. In **Playback**, select **Run 5-second queue test**. Look for the
    completion message. The timer exercises the queue without playing
    media. Your saved runtime stays unchanged.
 6. Go to **Experiences**. Edit the guest message, wait for **Recovery draft
@@ -50,18 +50,16 @@ Do not use this beta for safety-critical effects.
 1. In IllumiBot Point, choose the device and open Settings → Integrations
    → Webhook Triggers. Create an enabled Run a show trigger for one
    non-looping show. Copy its private POST address. Do not share it.
-2. In Experiences → Show catalog, select the controller for this show.
+2. In Shows → Add Show or Edit, select the controller for this show.
    Give the webhook a label such as 12pains. Enter the private token after
-   /triggers/ or paste the full HTTPS POST address. Save the experience.
+   /triggers/ or paste the full HTTPS POST address. Open **How do I create a trigger in IllumiBot?** for help. Choose **Save Show**.
    Only the masked endpoint is displayed. Leave the token blank to keep
    a saved credential. Changing devices requires a new token.
 3. Use Controllers → Test connection for each device. This checks HTTPS
    without starting a show. You can use different controllers for shows
-   in the same experience. Approve each mapped device when connecting.
-4. In Overview, select the show. Leave guest requests unchecked.
-   Choose Connect to IllumiBot. Verify the IP, port and SHA-256 certificate
-   fingerprint against the trusted device before approving. Cancel if
-   unsure. Connecting alone sends no show trigger.
+   in the same experience. Approve each device after testing it. Approval ends when you quit LumaShow or change devices.
+4. In Playback, select the show. Leave guest requests unchecked.
+   Choose Enable live playback. This verifies each approved device again without starting a show. If the device identity changes, check it before repeating Test connection.
 5. When the area is ready, choose Play selected show now and confirm.
    Check the correct show starts once. A successful POST is not proof
    the device played it. If there is an error, check the device before
@@ -74,7 +72,7 @@ Do not use this beta for safety-critical effects.
 
 Only after owner playback works, save the guest hostname, set the location
 boundary and opening hours, check readiness and publish the experience.
-Reconnect with guest requests checked. Only that experience can receive
+Enable live playback with guest requests checked. Only that experience can receive
 requests. Follow Cloudflare setup in the dashboard. Use only the guest
 service at 127.0.0.1:8789, never the owner port or controller. Anyone
 able to submit an accepted request can start physical playback. Keep
@@ -99,8 +97,50 @@ Next time, choose **Sign in with Google** or use your PIN offline.
 Unlinking ends Google sessions. Resetting a forgotten PIN removes the link.
 Keep your recovery key safe. Nothing changes for guests.
 
-### Experimental phone dashboard
+## Experimental phone dashboard
 
-On the computer, open Cloudflare setup → Manage from your phone. Protect the entire separate owner hostname in Cloudflare Access with an owner-only policy before routing it to the phone service. Keep the guest route separate. The phone service is disabled by default. Keep the computer awake and LumaShow open.
+Keep LumaShow open and the computer awake. You need a domain managed by Cloudflare. Phone access is optional and does not require publishing a show.
 
-On the phone, open the protected HTTPS owner address, complete Access sign-in and use the LumaShow PIN. Set the location outdoors before enabling live playback. Pause or resume requests, remove waiting requests or clear the waiting list. Lock when finished. Controller approval, credential management and backups stay on the computer. Disable phone access on the desktop to disconnect phone sessions.
+### 1. Protect a separate owner address
+
+Choose an unused address such as **owner.example.com**. Replace example.com with your domain. Keep your public guest address separate.
+
+In Cloudflare, open **Zero Trust → Access controls → Applications** and create a self-hosted application. Add the owner address as its public hostname. Leave the path blank so the whole hostname is protected. Make an **Allow** policy with **Include → Emails** and your own email address. Choose a sign-in method you can use and save. Do not use Bypass, Everyone or a public path exception.
+
+### 2. Enable phone access on the computer
+
+In LumaShow, open **Cloudflare setup → Manage from your phone**.
+
+- **Private owner address** — Enter the same hostname without https:// or a path.
+- **Team domain** — Find it in Cloudflare under **Zero Trust → Settings**. It ends in .cloudflareaccess.com.
+- **Application audience (AUD)** — In Access applications, edit the owner application. Under **Additional settings**, copy its Application Audience (AUD) Tag.
+- **Confirm owner PIN** — Use the LumaShow PIN only in LumaShow. Choose **Enable phone access**. Keep your tunnel installation command private.
+
+### 3. Connect the tunnel
+
+Open **Networking → Tunnels** in Cloudflare. Reuse a healthy dashboard-managed tunnel if its connector runs on the LumaShow computer. Otherwise create a tunnel, select the operating system and run the Cloudflare installation command on that computer. Wait for Healthy.
+
+On that tunnel, open **Routes → Add route → Published application**. Add a new route and keep the guest route unchanged.
+
+- Subdomain — owner (or your chosen owner name)
+- Domain — your domain
+- Path — leave blank
+- Service type — HTTP
+- URL — 127.0.0.1:8790
+
+Leave the HTTP Host Header override blank. Save the route. Port 8790 is for the protected phone view. Port 8789 is for guests. Never route to the desktop administration service or IllumiBot.
+
+### 4. Try it on your phone
+
+Turn off Wi-Fi and open **https://owner.example.com** with your own domain in a private browser tab. Complete Cloudflare sign-in, then enter the LumaShow PIN. Verify that an unauthorized account cannot open the dashboard. Only share your guest link with visitors.
+
+Before starting live playback, stand where guests gather. Tap **Use my phone’s location**, allow precise location, then choose the distance in feet and save. During a live session, you can check status, pause or resume requests and remove waiting requests. Lock the phone view when finished.
+
+### If the page doesn’t open
+
+- **502 or unreachable** — Check that the computer is awake, LumaShow is running, phone access is enabled and the connector is healthy on that same computer. Verify HTTP and port 8790.
+- **Access denied** — Check the allowed email, exact owner address, team domain and owner application AUD. Keep Access enabled.
+- **Location unavailable** — Allow precise location for the HTTPS site and try again outdoors. End live playback on the computer before changing the boundary.
+- **To disconnect** — Turn off phone access in LumaShow and remove only the owner route from the tunnel. Leave the guest route alone.
+
+Cloudflare references — [Protect the owner application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/), [find your team name](https://developers.cloudflare.com/cloudflare-one/faq/getting-started-faq/), [find the application audience](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) and [configure a tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/).
