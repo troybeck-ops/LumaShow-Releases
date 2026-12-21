@@ -1,5 +1,5 @@
-# LumaShow 0.9.0-beta.2 · Live Controller Prerelease
-Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
+# LumaShow 0.9.0-beta.6 · Live Controller Prerelease
+Free for personal, noncommercial use. Commercial use requires prior written permission. See LICENSE.txt.
 
 ## Public beta quick start
 
@@ -54,15 +54,14 @@ Do not use this beta for safety-critical effects.
 1. In IllumiBot Point, choose the device and open Settings → Integrations
    → Webhook Triggers. Create an enabled Run a show trigger for one
    non-looping show. Copy its private POST address. Do not share it.
-2. On the same trusted network, open Experiences → Show catalog.
-   Choose your show, paste its full HTTPS POST address, check its length
-   and save the experience. You can also paste it during first-show setup.
-   Leave the field blank on later edits to keep the saved connection.
-3. Open Controllers. The first address fills a blank device. Test
-   connection checks HTTPS without starting a show. If you have multiple
-   controllers, select one for the entire experience above the shows.
-   Use separate experiences for different controllers. Existing mappings
-   and token-only setup remain under Advanced webhook settings.
+2. In Experiences → Show catalog, select the controller for this show.
+   Give the webhook a label such as 12pains. Enter the private token after
+   /triggers/ or paste the full HTTPS POST address. Save the experience.
+   Only the masked endpoint is displayed. Leave the token blank to keep
+   a saved credential. Changing devices requires a new token.
+3. Use Controllers → Test connection for each device. This checks HTTPS
+   without starting a show. You can use different controllers for shows
+   in the same experience. Approve each mapped device when connecting.
 4. In Overview, select the show. Leave guest requests unchecked.
    Choose Connect to IllumiBot. Verify the IP, port and SHA-256 certificate
    fingerprint against the trusted device before approving. Cancel if
@@ -92,3 +91,14 @@ Report at https://github.com/troybeck-ops/LumaShow-Releases/issues with your ope
 app version, step number, expected result and what happened. Include
 the exact error if safe. Never send your PIN, recovery key, backups,
 addresses, tokens or dashboard screenshots containing private information.
+
+### Optional Google owner access
+
+On first sign-in, check **Link my Google account after sign-in** before entering
+your PIN, or choose **Skip for now**. To link later, open **Security**.
+Enter your current PIN under Google sign-in and select **Link Google account**.
+Choose your account in the browser and confirm the email in LumaShow.
+Select **Lock now** at the top right to lock the dashboard from any section.
+Next time, choose **Sign in with Google** or use your PIN offline.
+Unlinking ends Google sessions. Resetting a forgotten PIN removes the link.
+Keep your recovery key safe. Nothing changes for guests.

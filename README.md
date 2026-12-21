@@ -5,7 +5,7 @@
 
 **Live controller beta testers welcome.** Build a guest page for your home lights and try a real IllumiBot show. No hardware? You can still test templates, previews, PIN recovery and the simulated queue.
 
-[Download the public beta](https://github.com/troybeck-ops/LumaShow-Releases/releases) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+[Download Beta.6 for Mac and Windows](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v0.9.0-beta.6) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
 ## Choose your installer
 
@@ -17,9 +17,15 @@
 
 On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta release and expand **Assets**. Choose the installer for your computer. The automatic source archives contain only the downloads page and guides.
 
-**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Both are unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
+**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Beta.6 Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
 
 ![Owner dashboard with the fictional Winter Lights show and a five-second queue test](images/dashboard.png)
+
+## Owner access in Beta.6
+
+**Lock now** stays in the upper-right corner of the owner dashboard. First-time owners can optionally link Google after entering their PIN or choose **Skip for now**. Existing owners can link under **Security**. Google sign-in is experimental and may be limited to approved test accounts. Keep your PIN for offline access. Guests do not need an account.
+
+Optional Google sign-in uses a LumaShow verification service on Cloudflare. It exchanges a temporary authorization code with Google and returns the verified email address and Google account identifier. The service does not store them. LumaShow saves a hash of the identifier locally. Your PIN, shows and controller settings stay on your computer during sign-in.
 
 ## Try your first show
 
@@ -29,7 +35,9 @@ On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta releas
 
 ## Test an IllumiBot
 
-Use a supervised, non-looping show. In 0.9.0-beta.2, paste the private IllumiBot POST address directly into the show and save. The controller address and credential mapping are filled in automatically. In beta.1, use the Webhooks tab. Follow the [tester guide](START-HERE.md) to verify the device and start playback. Leave guest access off for the first test. No public domain or tunnel is required for owner playback.
+Use a supervised, non-looping show. In **Experiences**, select a controller for each show, then paste its private trigger token or full POST address and save. Follow the [tester guide](START-HERE.md) to verify the device and start playback. Leave guest access off for the first test. No public domain or tunnel is required for owner playback.
+
+The screenshots below show the earlier Beta.2 layout.
 
 ![Beta.2 show editor with a private POST address field](images/catalog.png)
 
