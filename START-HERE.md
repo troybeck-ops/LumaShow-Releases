@@ -1,5 +1,5 @@
-# LumaShow 0.9.0-beta.6 · Live Controller Prerelease
-Free for personal, noncommercial use. Commercial use requires prior written permission. See LICENSE.txt.
+# LumaShow 0.9.0-beta.7 · Live Controller Prerelease
+Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
 
 ## Public beta quick start
 
@@ -16,7 +16,7 @@ It starts in simulation. Opting into live playback can start real shows.
 - **Windows** — Open the combined setup EXE for x64 or ARM64. Follow
   the installer, then open **LumaShow Beta** from Start.
 
-These are unsigned beta builds. If your operating system blocks the app,
+Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. If your operating system blocks the app,
 leave protections in place and report the exact message. If upgrading,
 quit the old beta first. Back up existing work. Older betas share the beta
 profile so you may see previously saved content.
@@ -27,12 +27,8 @@ profile so you may see previously saved content.
    a password manager or secure location. On an older profile, use
    **Security → Generate new recovery key** if prompted.
 2. Confirm the installation name and time zone. Finish setup and sign in.
-3. In **Overview**, enter your guest page name, a show title and its length
-   in seconds. Choose **Christmas** under **Guest page template** to try the
-   holiday design, or keep the current design. Select **Save first show**.
-   Nothing is published.
-4. Select **Preview guest page**. Verify your title and use **Back to
-   editor** to return. Preview is read-only.
+3. Open **Controllers** and enter the device address and port. Save and test the connection. For simulation you can skip this step.
+4. In **Experiences**, choose an experience or create one with a starting template. Under **Shows**, select **Add Show**, enter a title and duration and save the experience. You can preview before publishing.
 5. In **Overview**, select **Run 5-second queue test**. Look for the
    completion message. The timer exercises the queue without playing
    media. Your saved runtime stays unchanged.
@@ -102,3 +98,9 @@ Select **Lock now** at the top right to lock the dashboard from any section.
 Next time, choose **Sign in with Google** or use your PIN offline.
 Unlinking ends Google sessions. Resetting a forgotten PIN removes the link.
 Keep your recovery key safe. Nothing changes for guests.
+
+### Experimental phone dashboard
+
+On the computer, open Cloudflare setup → Manage from your phone. Protect the entire separate owner hostname in Cloudflare Access with an owner-only policy before routing it to the phone service. Keep the guest route separate. The phone service is disabled by default. Keep the computer awake and LumaShow open.
+
+On the phone, open the protected HTTPS owner address, complete Access sign-in and use the LumaShow PIN. Set the location outdoors before enabling live playback. Pause or resume requests, remove waiting requests or clear the waiting list. Lock when finished. Controller approval, credential management and backups stay on the computer. Disable phone access on the desktop to disconnect phone sessions.
