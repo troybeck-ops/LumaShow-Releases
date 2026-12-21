@@ -1,4 +1,4 @@
-# LumaShow 0.9.0-beta.8 · Live Controller Prerelease
+# LumaShow 0.9.0-beta.9 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
 
 ## Public beta quick start
@@ -67,6 +67,16 @@ Do not use this beta for safety-critical effects.
 6. End live session to block future triggers. It cannot stop a show
    already sent. Locking the dashboard leaves live mode active.
    Restarting LumaShow returns to simulation.
+
+### Set the guest boundary
+
+For owner-only playback, leave guest requests unchecked. No boundary is needed. To allow guest requests, set the boundary before enabling live playback. End live playback before changing it.
+
+1. In **Location**, choose **Enter an address** or use device location while standing where guests gather. The protected phone dashboard offers both options too.
+2. Choose the country first. Fill in the street address including the building number. Include city and postal code where available. Omit names and apartment numbers.
+3. **Find address** sends the address to [Photon](https://photon.komoot.io/) for a one-time search using [OpenStreetMap data](https://www.openstreetmap.org/copyright). Device location avoids sending an address. Check the returned building and town carefully. Coverage varies. If there is no accurate match, use device location instead.
+4. Choose **Use this address** and confirm. LumaShow saves the center coordinates on your computer and keeps the current radius for all experiences. Adjust and save the distance separately if needed. A building center may differ from the guest viewing spot.
+5. Return to **Playback** and enable guest requests for your published experience. Visitors still need location permission and must be inside the boundary.
 
 ### Optional guest testing
 
