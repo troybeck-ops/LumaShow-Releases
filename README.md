@@ -5,9 +5,9 @@
 
 **Live controller beta testers welcome.** Build a guest page for your home lights and try a real IllumiBot show. No hardware? You can still test templates, previews, PIN recovery and the simulated queue.
 
-[Download Beta.12 for Mac and Windows](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v0.9.0-beta.12) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+[Download Beta.13 for Mac and Windows](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v0.9.0-beta.13) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
-**New in Beta.12** · Walk through setup, schedule encrypted backups and choose a guide for Cloudflare or another provider. Test website checks the guest page and active experience session. The new features and phone access are experimental. If Cloudflare runs as a service, leave the built-in connector off. [Read the setup guide](START-HERE.md).
+**New in Beta.13** · Open **Experiences** and select **Publish Experience** on a saved card. Follow setup links to fix anything missing. Check for the green **Published** label. Publishing leaves playback and guest requests unchanged. [Read the setup guide](START-HERE.md).
 
 ## Choose your installer
 
@@ -19,7 +19,7 @@
 
 On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta release and expand **Assets**. Choose the installer for your computer. The automatic source archives contain only the downloads page and guides.
 
-**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Beta.12 Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
+**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Beta.13 Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
 
 ![Beta.8 Overview with playback status, controller setup and recent activity](images/dashboard.png)
 

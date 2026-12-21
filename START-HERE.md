@@ -1,7 +1,13 @@
-# LumaShow 0.9.0-beta.12 · Live Controller Prerelease
+# LumaShow 0.9.0-beta.13 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See LICENSE.txt.
 
-## Guided setup in Beta.12
+## Publish an experience in Beta.13
+
+Open **Experiences** and find your saved experience. Choose **Publish Experience** on its card. Follow any links to complete missing setup, then return to the card and try again. Review any warnings. A green **Published** label confirms the change. Choose **Unpublish** to return to a draft.
+
+Publishing does not start playback or enable guest requests. Set up the guest website under **Website & Phone**, set a boundary under **Location**, then choose **Guest requests** in **Playback** when ready.
+
+## Guided setup
 
 Playback links to instructions for Cloudflare and other tunnels or reverse proxies. Test website checks the guest page and selected experience against the current session. Try the link on mobile data before sharing. External routing and phone access remain experimental.
 
