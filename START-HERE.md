@@ -1,19 +1,35 @@
-# LumaShow 0.9.0-beta.10 · Live Controller Prerelease
+# LumaShow 0.9.0-beta.12 · Live Controller Prerelease
 Free for personal, noncommercial use. Commercial use requires prior written permission. See LICENSE.txt.
 
-## What’s new in Beta.10
+## Guided setup in Beta.12
+
+Playback links to instructions for Cloudflare and other tunnels or reverse proxies. Test website checks the guest page and selected experience against the current session. Try the link on mobile data before sharing. External routing and phone access remain experimental.
+
+On a fresh installation, choose **Let’s get started** or **Open dashboard** after signing in. Return to the guide from **Overview → Walk through setup**. Queue and Lock now stay within reach. Each section opens on its own screen.
+
+1. **Controllers** — Use the suggested name and enter the IP address. Save and test, then check and approve the controller. Skip for simulation.
+2. **Website & Phone** — Choose online sharing, protected phone access or local use. The optional free Cloudflare plan still needs a domain for this setup.
+3. **Experiences** — Choose a template. Review the suggested name and website, then create the draft.
+4. **Shows** — Add a title and duration. The webhook label follows the title unless you customize it. For physical playback choose the controller and provide the trigger.
+5. **Location** — Set a guest boundary if you want guest requests. The local distance diagram shows the radius. It does not show roads or buildings.
+6. **Playback** — Choose Preview & simulate, Owner only or Guest requests. Follow the links for any required items. Publishing and enabling guest requests are separate actions.
+7. **Security & Recovery** — Save a recovery key and export a backup. Optional daily or weekly encrypted backups start when enabled and retry while the app is running outside live playback. Keep the password and an off-device copy. Local copies accumulate until you move or delete them.
+
+The protected phone dashboard now offers a private sign-in QR code under Website & Phone. It includes only the owner address. Keep it separate from the guest QR code.
+
+## System and website options
 
 Startup, website checks, browser location and phone access are experimental. Back up before updating.
 
 ### Startup and system
 
-After owner sign-in, choose whether to keep this computer awake. Its display can turn off. Keep laptops open and plugged in. On Mac, quit the app to release the sleep blocker. Remembered choices apply at launch, even before sign-in. Physical playback always starts off.
+After initial setup, choose whether to keep this computer awake. Its display can turn off. Keep laptops open and plugged in. On Mac, quit the app to release the sleep blocker. Remembered choices apply at launch, even before sign-in. Physical playback always starts off.
 
-Change these options under **Cloudflare setup → Startup & System**. Opening at computer login is optional. **Local only** skips the built-in connector for this session. It leaves separately installed services running.
+Change these options under **Startup & System**. Opening at computer login is optional. **Local only** skips the built-in connector for this session. It leaves separately installed services running.
 
 ### Website and phone access
 
-1. Save your domain once in **Cloudflare setup**. Skip this for local use.
+1. Save your domain once in **Website & Phone**. Skip this for local use.
 2. Name a new experience and review its suggested guest address. You can edit or clear it. For an existing experience choose **Edit website** or **Add website**. Saving the address generates the QR code.
 3. Use the matching guest route shown on screen. Keep the owner address separate and protect it with Cloudflare Access before configuring its route.
 4. Publish, set the location boundary, enable live guest requests and choose **Test website**. A successful check matches the returned guest page ID from this computer. Try the QR code on mobile data before sharing it.
@@ -55,7 +71,7 @@ profile so you may see previously saved content.
 
 1. Save the initial eight-digit PIN. Store the recovery key separately in
    a password manager or secure location. On an older profile, use
-   **Security → Generate new recovery key** if prompted.
+   **Security & Recovery → Generate new recovery key** if prompted.
 2. Confirm the installation name and time zone. Finish setup and sign in.
 3. Open **Controllers** and enter the device address and port. Save and test the connection. Check the device fingerprint before you approve it. For simulation you can skip this step.
 4. In **Experiences**, choose an experience or create one with a starting template. Under **Shows**, select **Add Show**, enter a title and duration, choose artwork if desired and select **Save Show**. Use **Edit** or **Delete** beside a saved show to manage it. You can preview before publishing.
@@ -63,7 +79,7 @@ profile so you may see previously saved content.
    completion message. The timer exercises the queue without playing
    media. Your saved runtime stays unchanged.
 6. Go to **Experiences**. Edit the guest message, wait for **Recovery draft
-   saved**, then lock the dashboard under **Security**. Sign in, check
+   saved**, then choose **Lock now**. Sign in, check
    your edit and select **Save experience**.
 7. Quit and reopen the app. Verify your saved show and message remain.
 
@@ -81,15 +97,14 @@ Do not use this beta for safety-critical effects.
    → Webhook Triggers. Create an enabled Run a show trigger for one
    non-looping show. Copy its private POST address. Do not share it.
 2. In Shows → Add Show or Edit, select the controller for this show.
-   Give the webhook a label such as 12pains. Enter the private token after
+   Keep the suggested webhook label or customize it under Advanced. Enter the private token after
    /triggers/ or paste the full HTTPS POST address. Open **How do I create a trigger in IllumiBot?** for help. Choose **Save Show**.
    Only the masked endpoint is displayed. Leave the token blank to keep
    a saved credential. Changing devices requires a new token.
 3. Use Controllers → Test connection for each device. This checks HTTPS
    without starting a show. You can use different controllers for shows
    in the same experience. Approve each device after testing it. Approval ends when you quit LumaShow or change devices.
-4. In Playback, select the show. Leave guest requests unchecked.
-   Choose Enable live playback. This verifies each approved device again without starting a show. If the device identity changes, check it before repeating Test connection.
+4. In Playback, select the show. Choose **Owner only → Enable owner-only playback** and confirm. This verifies each approved device again without starting a show. If the device identity changes, check it before repeating Test connection.
 5. When the area is ready, choose Play selected show now and confirm.
    Check the correct show starts once. A successful POST is not proof
    the device played it. If there is an error, check the device before
@@ -100,7 +115,7 @@ Do not use this beta for safety-critical effects.
 
 ### Set the guest boundary
 
-For owner-only playback, leave guest requests unchecked. No boundary is needed. To allow guest requests, set the boundary before enabling live playback. End live playback before changing it.
+For private playback, choose **Owner only**. No boundary is needed. To allow guest requests, set the boundary before enabling live playback. End live playback before changing it.
 
 1. In **Location**, choose **Enter an address** or use device location while standing where guests gather. The protected phone dashboard offers both options too.
 2. Choose the country first. Fill in the street address including the building number. Include city and postal code where available. Omit names and apartment numbers.
@@ -112,8 +127,8 @@ For owner-only playback, leave guest requests unchecked. No boundary is needed. 
 
 Only after owner playback works, save the guest hostname, set the location
 boundary and opening hours, check readiness and publish the experience.
-Enable live playback with guest requests checked. Only that experience can receive
-requests. Follow Cloudflare setup in the dashboard. Use only the guest
+Choose **Guest requests → Go live with guest requests** and confirm. Only that experience can receive
+requests. Follow Website & Phone in the dashboard. Use only the guest
 service at 127.0.0.1:8789, never the owner port or controller. Anyone
 able to submit an accepted request can start physical playback. Keep
 the computer awake and supervise the session. No tunnel is needed for
@@ -149,7 +164,7 @@ In Cloudflare, open **Zero Trust → Access controls → Applications** and crea
 
 ### 2. Enable phone access on the computer
 
-In LumaShow, open **Cloudflare setup → Manage from your phone**.
+In LumaShow, open **Website & Phone → Manage from your phone**.
 
 - **Private owner address** — Enter the same hostname without https:// or a path.
 - **Team domain** — Find it in Cloudflare under **Zero Trust → Settings**. It ends in .cloudflareaccess.com.
