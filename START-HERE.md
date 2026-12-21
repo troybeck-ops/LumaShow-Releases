@@ -1,5 +1,35 @@
-# LumaShow 0.9.0-beta.9 · Live Controller Prerelease
-Free for personal, noncommercial use. Commercial use requires prior written permission. See [the license](LICENSE).
+# LumaShow 0.9.0-beta.10 · Live Controller Prerelease
+Free for personal, noncommercial use. Commercial use requires prior written permission. See LICENSE.txt.
+
+## What’s new in Beta.10
+
+Startup, website checks, browser location and phone access are experimental. Back up before updating.
+
+### Startup and system
+
+After owner sign-in, choose whether to keep this computer awake. Its display can turn off. Keep laptops open and plugged in. On Mac, quit the app to release the sleep blocker. Remembered choices apply at launch, even before sign-in. Physical playback always starts off.
+
+Change these options under **Cloudflare setup → Startup & System**. Opening at computer login is optional. **Local only** skips the built-in connector for this session. It leaves separately installed services running.
+
+### Website and phone access
+
+1. Save your domain once in **Cloudflare setup**. Skip this for local use.
+2. Name a new experience and review its suggested guest address. You can edit or clear it. For an existing experience choose **Edit website** or **Add website**. Saving the address generates the QR code.
+3. Use the matching guest route shown on screen. Keep the owner address separate and protect it with Cloudflare Access before configuring its route.
+4. Publish, set the location boundary, enable live guest requests and choose **Test website**. A successful check matches the returned guest page ID from this computer. Try the QR code on mobile data before sharing it.
+5. To switch experiences, end current playback, choose the next experience and review playback settings. Only one guest experience runs at a time.
+
+### Optional dedicated connector
+
+If your tunnel already runs as a service, leave **Connect my websites** off. The app cannot detect every external connector. Never reuse a tunnel running elsewhere.
+
+For a new, locally managed tunnel, install cloudflared in the standard Homebrew, /usr/local/bin or Windows Program Files/cloudflared directory. Expand **Set up a dedicated local tunnel** and follow the commands. Use the ID of the new tunnel with its local credentials file in your home .cloudflared folder. Use the generated DNS commands only for unused addresses. Do not share credentials. Configure phone protection before connecting the owner address.
+
+LumaShow writes its own routing file. After changing guest addresses or phone access, turn the connector off, save, wait for it to stop, then turn it back on. Update DNS separately. The retry option restarts a stopped process up to five times. Registration alone does not verify a guest website.
+
+### Location from a computer
+
+Choose **Use this device’s location**, then **Use my location** in the default browser. Review and confirm the result in LumaShow within the same session. The temporary local link expires after 90 seconds. If access was denied, check site permissions and system Location Services. Use address entry or a phone if the computer cannot locate you accurately.
 
 ## Public beta quick start
 
