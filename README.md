@@ -1,61 +1,42 @@
 <p align="center"><img src="images/icon.png" width="96" alt="LumaShow"></p>
 
-# LumaShow
-**Your Show. Your Choice.**
+# LumaShow Control Center 2.0
 
-**Live controller beta testers welcome.** Build a guest page for your home lights and try a real IllumiBot show. No hardware? You can still test templates, previews, PIN recovery and the simulated queue.
+**Your Show. Your Choice.** Give visitors a QR code, let them pick a light show from their phones, and run requests one at a time through IllumiBot. Guests need no account. You can build and rehearse your first experience entirely on your computer.
 
-[Download Beta.13 for Mac and Windows](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v0.9.0-beta.13) · [First run guide](START-HERE.md) · [Report an issue](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+## Download 2.0.0-beta.6
 
-**New in Beta.13** · Open **Experiences** and select **Publish Experience** on a saved card. Follow setup links to fix anything missing. Check for the green **Published** label. Publishing leaves playback and guest requests unchanged. [Read the setup guide](START-HERE.md).
-
-## Choose your installer
-
-| Computer | Look for this filename ending |
+| Computer | Installer |
 | --- | --- |
-| Mac with an Apple chip | Mac-Apple-Silicon.dmg |
-| Mac with an Intel processor | Mac-Intel.dmg |
-| Windows x64 or ARM64 | Windows-Setup.exe |
+| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Mac-Apple-Silicon.dmg) |
+| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Mac-Intel.dmg) |
+| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Windows-Setup.exe) |
 
-On Mac, check **Apple menu → About This Mac**. On GitHub, open the beta release and expand **Assets**. Choose the installer for your computer. The automatic source archives contain only the downloads page and guides.
+On a Mac, open **Apple menu → About This Mac** and check the chip or processor. Upgrading? Back up your existing setup before opening this prerelease. The Mac apps are ad hoc signed and lack Apple notarization. Windows Setup is unsigned. Keep operating system protections enabled.
 
-**The 0.9.0 live controller betas support physical playback.** The older 0.8.0 beta supports simulation only. Beta.13 Mac apps are ad hoc signed without notarization. Windows Setup is unsigned. The live prerelease starts in simulation and can trigger physical hardware after owner approval. If your operating system blocks installation, leave its protections enabled and report the message. Back up your work before upgrading.
+[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.6) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
-![Beta.8 Overview with playback status, controller setup and recent activity](images/dashboard.png)
+GitHub’s automatic “Source code” archives contain this public documentation. Use the installers above to get LumaShow.
 
-## Try your first show
+## See your show at a glance
 
-1. Sign in and store your PIN and recovery key separately. **Overview** shows the current status and suggests a next step.
-2. In **Controllers**, save the device address and port. Choose **Test connection**. Check the device fingerprint and approve the controller on the computer. Testing does not start a show. Skip this step for simulation.
-3. In **Experiences**, create a new experience or choose a saved one.
-4. In **Shows**, select **Add Show**. Enter a title and duration. Choose a controller, paste your trigger token and select artwork. The expandable guide explains how to create an IllumiBot trigger. Choose **Save Show**. Each saved show has its own Edit and Delete buttons.
-5. In **Playback**, preview the guest page or run a queue test. To use real equipment, choose **Enable live playback**. Choose **Owner only** for private testing. Controller approval lasts until you quit LumaShow or change devices.
-6. To take requests from visitors, follow **Website & Phone**. Set a boundary and publish before enabling guest playback. Use **Security & Recovery** to protect your work.
+Check the controller connection, website, live experience, request hours, queue and playback mode from one dashboard. The screenshots use sample data from a local simulation.
 
-![Beta.8 Add Show screen with controller, trigger help and artwork selection](images/add-show.png)
+![Control Center showing Winter Lights live outside request hours and all six navigation tiles](images/dashboard.png)
 
-## Set a guest boundary by address
+## From a draft to a live show
 
-In **Location → Enter an address**, choose your country and enter the building address. **Find address** sends it to [Photon](https://photon.komoot.io/) for lookup using [OpenStreetMap data](https://www.openstreetmap.org/copyright). You can use your device location instead. Check the match before confirming. The new center applies to all experiences and keeps the existing radius.
+1. **Create Experience** opens a new draft in setup after you choose a name and template. Add shows, artwork and a webhook for each physical show. Return through **Edit Experience** to make changes or get the guest QR code.
+2. **IllumiBot Configuration** connects your controllers. **Website & Phone** saves one guest address that follows whichever experience is live.
+3. **Publish** makes the experience available for selection. For a five-second rehearsal without hardware, open **Go-Live → Simulation → Run simulation**.
+4. **Go Live** checks the website and controllers, then enables physical playback and scheduled guest requests together. The first show waits for a request. **Take Offline** closes requests and prevents new triggers.
 
-For **owner-only playback**, choose **Owner only**. For guest requests, set the boundary before enabling live playback. [Follow the boundary guide](START-HERE.md#set-the-guest-boundary).
+![Go-Live with a published experience selected, one Go Live button and a separate Simulation section](images/live-controls.png)
 
-## Experimental phone dashboard
+## Owner tools and support
 
-On the computer, open **Website & Phone → Manage from your phone**. Protect a separate owner address with Cloudflare Access before adding its route. The phone service is off by default. Keep LumaShow open and the computer awake.
+Use **Admin** for security, backups, diagnostics and updates. Learn about [optional Google sign-in](START-HERE.md#optional-google-owner-access) and the [experimental phone dashboard](START-HERE.md#experimental-phone-dashboard).
 
-On your phone, open your private owner address, complete Cloudflare sign-in and enter your LumaShow PIN. Set the boundary outdoors before live playback. Check status, pause or resume requests, and remove waiting requests. The public guest site stays separate.
+Issues are public. Include your operating system, LumaShow version and steps to reproduce the problem. Remove credentials, recovery keys, home addresses and webhook URLs. Never attach backups.
 
-Local tests used a simulated identity and location. A real Cloudflare sign-in and phone GPS still need verification. [Follow the phone tunnel guide](START-HERE.md#experimental-phone-dashboard).
-
-## Owner access
-
-**Lock now** stays in the upper-right corner of the owner dashboard. First-time owners can optionally link Google after entering their PIN or choose **Skip for now**. Existing owners can link under **Security**. Google sign-in is experimental and may be limited to approved test accounts. Keep your PIN for offline access. Guests do not need an account.
-
-Optional Google sign-in uses a LumaShow verification service on Cloudflare. It exchanges a temporary authorization code with Google and returns the verified email address and Google account identifier. The service does not store them. LumaShow saves a hash of the identifier locally. Your PIN, shows and controller settings stay on your computer during sign-in.
-
-## Privacy and terms
-
-Issues are public. Never include credentials, recovery keys, home addresses, webhook URLs or backup files.
-
-Free for personal, noncommercial use. Commercial use requires prior written permission. Share the official download link rather than redistributing files. [Read the license](LICENSE).
+Free for personal, noncommercial use. Commercial use requires prior written permission. Share the official download link. [Read the license](LICENSE).
