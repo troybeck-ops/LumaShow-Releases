@@ -4,19 +4,23 @@
 
 **Your Show. Your Choice.** Give visitors a QR code, let them pick a light show from their phones, and run requests one at a time through IllumiBot. Guests need no account. You can build and rehearse your first experience entirely on your computer.
 
-## Download 2.0.0-beta.6
+## Download 2.0.0-beta.7
 
 | Computer | Installer |
 | --- | --- |
-| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Mac-Apple-Silicon.dmg) |
-| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Mac-Intel.dmg) |
-| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.6/LumaShow-2.0.0-beta.6-Windows-Setup.exe) |
+| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.7/LumaShow-2.0.0-beta.7-Mac-Apple-Silicon.dmg) |
+| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.7/LumaShow-2.0.0-beta.7-Mac-Intel.dmg) |
+| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.7/LumaShow-2.0.0-beta.7-Windows-Setup.exe) |
 
 On a Mac, open **Apple menu → About This Mac** and check the chip or processor. Upgrading? Back up your existing setup before opening this prerelease. The Mac apps are ad hoc signed and lack Apple notarization. Windows Setup is unsigned. Keep operating system protections enabled.
 
-[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.6) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.7) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
 GitHub’s automatic “Source code” archives contain this public documentation. Use the installers above to get LumaShow.
+
+### New in Beta 7 · Update notifications
+
+**Using Beta 6 or earlier?** Install Beta 7 manually using the links above to start receiving notifications. When a newer version is available, LumaShow shows a reminder while you’re signed in and outside live playback. You can also select **Admin → Help & updates → Check for Updates**. You decide when to download and install.
 
 ## See your show at a glance
 

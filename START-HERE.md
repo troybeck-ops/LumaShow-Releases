@@ -1,6 +1,6 @@
 # Getting started with LumaShow Control Center 2.0
 
-[Download 2.0.0-beta.6](README.md#download-200-beta6) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
+[Download 2.0.0-beta.7](README.md#download-200-beta7) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
 
 Screenshots use fictional shows and sample settings. Use your own controller details and domain.
 
@@ -10,6 +10,12 @@ Screenshots use fictional shows and sample settings. Use your own controller det
 2. On Mac, open the DMG and drag LumaShow Beta into Applications. On Windows, run the Setup EXE. Keep system protections enabled. If installation is blocked, report the exact warning and your OS version.
 3. On first launch, choose an installation name and time zone, set your owner PIN and save your recovery key somewhere private. Choose **Local only** to try the app without a domain. Google sign-in is optional.
 4. In **Admin → Backup & recovery**, create an encrypted backup or schedule regular backups. Check **Admin → General** for startup and wake settings.
+
+## Check for updates
+
+Starting with Beta 7, the desktop app checks GitHub once a day while you’re signed in, outside live sessions. Beta builds include public prereleases. Stable builds check for stable releases only. The check sends no show data, credentials or controller details.
+
+When an update appears, select **View release on GitHub** or **Remind me tomorrow**. For an immediate check, open **Admin → Help & updates → Check for Updates**. If GitHub is unavailable, retry later. Download the installer for your computer, back up your setup and quit LumaShow before installing. Existing users on earlier builds must download Beta 7 manually.
 
 ## Build and rehearse
 
