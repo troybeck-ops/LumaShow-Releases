@@ -1,6 +1,6 @@
 # Getting started with LumaShow Control Center 2.0
 
-[Download 2.0.0-beta.7](README.md#download-200-beta7) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
+[Download 2.0.0-beta.8](README.md#download-200-beta8) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
 
 Screenshots use fictional shows and sample settings. Use your own controller details and domain.
 
@@ -15,7 +15,7 @@ Screenshots use fictional shows and sample settings. Use your own controller det
 
 Starting with Beta 7, the desktop app checks GitHub once a day while you’re signed in, outside live sessions. Beta builds include public prereleases. Stable builds check for stable releases only. The check sends no show data, credentials or controller details.
 
-When an update appears, select **View release on GitHub** or **Remind me tomorrow**. For an immediate check, open **Admin → Help & updates → Check for Updates**. If GitHub is unavailable, retry later. Download the installer for your computer, back up your setup and quit LumaShow before installing. Existing users on earlier builds must download Beta 7 manually.
+When an update appears, select **View release on GitHub** or **Remind me tomorrow**. For an immediate check, open **Admin → Help & updates → Check for Updates**. If GitHub is unavailable, retry later. Download the installer for your computer, back up your setup and quit LumaShow before installing. Existing users on earlier builds must download the current installer manually.
 
 ## Build and rehearse
 
@@ -49,17 +49,47 @@ In **Website & Phone**, enter the domain you own. For example, entering `example
 
 ![Permanent guest and owner addresses for a sample domain](images/website.png)
 
-For a Cloudflare Tunnel, run the connector on the LumaShow computer. Add a published application route for your guest hostname. Leave the path and HTTP Host Header override blank. Choose **HTTP** and enter **127.0.0.1:8789**. Check that the connector is healthy. The guest service can be unreachable while offline. Go Live tests the public route during launch.
+For a Cloudflare Tunnel, run the connector on the LumaShow computer. Add a published application route for your guest hostname. Leave the path and HTTP Host Header override blank. Choose **HTTP** and enter **127.0.0.1:8789**. Check that the connector is healthy. By default, the welcome page is available while LumaShow is running between experiences. Go Live tests the public route during launch.
 
 Keep the desktop administration service and IllumiBot private. Only route the owner hostname after [protecting it with Cloudflare Access](#experimental-phone-dashboard).
 
-### Optional dedicated connector
+### Start and verify your website
 
-If your tunnel already runs as a service, leave **Connect my websites** off. The app cannot detect every external connector. Never reuse a tunnel running elsewhere.
+Under **Admin → General → Startup & System → Change startup settings**, select one mode.
+
+- **Existing Cloudflare service** monitors your existing route without launching another connector. Check older routes for port 8787. The 2.0 desktop guest service uses HTTP 127.0.0.1:8789.
+- **Managed by LumaShow** starts a dedicated connector. Use this only for a tunnel that has no other connector running.
+- **Local only** skips the built-in connector and automatic website checks. An external service can still serve your website.
+
+Choose automatic verification and **Remember my choices** to reconnect on startup. Open at login and keeping the computer awake are optional. Under General you can also change automatic checks for previously approved IllumiBot devices. Starting the app keeps physical playback off.
+
+Use **Website & Phone → Check public website** to verify the guest address. Online means the response matches the running installation. Fallback means Cloudflare returned the backup copy. For Offline, check the connector, hostname, port and DNS. Go Live separately verifies the selected experience.
+
+### Dedicated connector setup
 
 For a new, locally managed tunnel, install cloudflared in the standard Homebrew, /usr/local/bin or Windows Program Files/cloudflared directory. Expand **Set up a dedicated local tunnel** and follow the commands. Use the ID of the new tunnel with its local credentials file in your home .cloudflared folder. Use the generated DNS commands only for unused addresses. Do not share credentials. Configure phone protection before connecting the owner address.
 
 LumaShow writes its own routing file. After changing guest addresses or phone access, turn the connector off, save, wait for it to stop, then turn it back on. Update DNS separately. The retry option restarts a stopped process up to five times. Registration alone does not verify a guest website.
+
+## Welcome page
+
+Under **Website & Phone → Welcome Page**, set a heading, message, colors, optional image and social links. Use **Preview** and **Save welcome page**. Restore defaults resets the editor. Save to apply the change. Use public content only.
+
+<img src="images/welcome.png" width="300" alt="Winter Lights welcome page with a link to discover LumaShow">
+
+The same QR code opens the welcome page or live catalog. Welcome pages refresh every two minutes. Outside scheduled hours a live experience shows its next request window when available. **Pause requests** keeps the live page visible. **Take Offline** returns to the welcome page. Turning off the welcome page closes the guest service between shows.
+
+## Optional Cloudflare fallback
+
+The computer-off page is a separately deployed copy. It cannot take requests. This experimental integration was tested with simulated tunnel failures. Verify it with your own Cloudflare account before relying on it.
+
+1. Enable **Prepare an offline fallback** and save. Open **Publish and test** and copy the generated Worker code. It contains your public guest hostname and welcome content.
+2. In Cloudflare **Workers & Pages**, create a Hello World Worker, deploy it, open **Edit code**, replace the example with the copied code and deploy again.
+3. Add a Worker route using the exact guest root shown in the app, for example `requests.example.com/`. Preserve the existing proxied tunnel DNS record. Avoid wildcards and keep the owner hostname and APIs outside this route. Choose fail open if available.
+4. Select **Test offline fallback** to check the deployed version. During downtime, quit the app and open the guest root on mobile data. Confirm your welcome page appears and restart LumaShow. Verify the public website again.
+5. Repeat deployment after any change to the page or guest hostname. Removing or disabling a local page leaves the deployed copy intact. Remove the Worker and its route in Cloudflare to retire it.
+
+This covers the exact QR address. Links with query strings or other paths may bypass the rule. Cloudflare service and account limits still apply. See [Worker routes](https://developers.cloudflare.com/workers/configuration/routing/routes/) and [usage limits](https://developers.cloudflare.com/workers/platform/limits/).
 
 ## Review guest access
 
