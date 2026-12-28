@@ -1,6 +1,6 @@
 # Getting started with LumaShow Control Center 2.0
 
-[Download 2.0.0-beta.9](README.md#download-200-beta9) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
+[Download 2.0.0-beta.10](README.md#download-200-beta10) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
 
 Screenshots use fictional shows and sample settings. Use your own controller details and domain.
 
@@ -90,6 +90,15 @@ The same QR code opens the welcome page or live catalog. Welcome pages refresh e
 ## Optional Cloudflare fallback
 
 The computer-off page is a separately deployed copy. It cannot take requests. This experimental integration was tested with simulated tunnel failures. Verify it with your own Cloudflare account before relying on it.
+
+### Publish from LumaShow
+
+1. Save your guest address, enable **Prepare an offline fallback** under **Website & Phone → Welcome Page** and save.
+2. Open **Cloudflare Backup Page**. Create a dedicated API token with Workers Scripts Edit for the selected account and Workers Routes Edit plus Zone Read for the selected zone. Keep the token private and enter it only in LumaShow.
+3. Select **Connect Cloudflare Account**, then **Publish Backup Page**. Leave existing manually deployed backups under manual management.
+4. Check the status and select **Test Internet Outage** to preview the backup without interrupting the tunnel. Enable automatic sync if you want saved welcome page changes published. Verify on a test hostname before using it at an event.
+
+### Manual alternative
 
 1. Enable **Prepare an offline fallback** and save. Open **Publish and test** and copy the generated Worker code. It contains your public guest hostname and welcome content.
 2. In Cloudflare **Workers & Pages**, create a Hello World Worker, deploy it, open **Edit code**, replace the example with the copied code and deploy again.
