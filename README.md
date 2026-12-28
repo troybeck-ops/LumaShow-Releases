@@ -4,21 +4,25 @@
 
 **Your Show. Your Choice.** Give visitors a QR code, let them pick a light show from their phones, and run requests one at a time through IllumiBot. Guests need no account. You can build and rehearse your first experience entirely on your computer.
 
-## Download 2.0.0-beta.10
+## Download 2.0.0-beta.11
 
 | Computer | Installer |
 | --- | --- |
-| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.10/LumaShow-2.0.0-beta.10-Mac-Apple-Silicon.dmg) |
-| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.10/LumaShow-2.0.0-beta.10-Mac-Intel.dmg) |
-| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.10/LumaShow-2.0.0-beta.10-Windows-Setup.exe) |
+| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.11/LumaShow-2.0.0-beta.11-Mac-Apple-Silicon.dmg) |
+| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.11/LumaShow-2.0.0-beta.11-Mac-Intel.dmg) |
+| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.11/LumaShow-2.0.0-beta.11-Windows-Setup.exe) |
 
 On a Mac, open **Apple menu → About This Mac** and check the chip or processor. Upgrading? Back up your existing setup before opening this prerelease. The Mac apps are ad hoc signed and lack Apple notarization. Windows Setup is unsigned. Keep operating system protections enabled.
 
-[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.10) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.11) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
 GitHub’s automatic “Source code” archives contain this public documentation. Use the installers above to get LumaShow.
 
-### New in Beta 10 · Cloudflare Backup Page
+### New in Beta 11 · Guided setup and outage preview
+
+Use the six-step wizard under **Website & Phone → Welcome Page → Cloudflare Backup Page**. Choose **Test Internet Outage** to verify the saved page and see a snapshot in your browser while your tunnel stays online. Existing Beta 10 backups work with this test.
+
+### Cloudflare Backup Page
 
 Publish a backup welcome page directly from **Website & Phone → Welcome Page**. Guests can see it even when the show computer loses internet access. You can sync edits, check status and preview an outage. [Set up the backup page](START-HERE.md#optional-cloudflare-fallback).
 

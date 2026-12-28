@@ -1,6 +1,6 @@
 # Getting started with LumaShow Control Center 2.0
 
-[Download 2.0.0-beta.10](README.md#download-200-beta10) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
+[Download 2.0.0-beta.11](README.md#download-200-beta11) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
 
 Screenshots use fictional shows and sample settings. Use your own controller details and domain.
 
@@ -93,10 +93,22 @@ The computer-off page is a separately deployed copy. It cannot take requests. Th
 
 ### Publish from LumaShow
 
-1. Save your guest address, enable **Prepare an offline fallback** under **Website & Phone → Welcome Page** and save.
-2. Open **Cloudflare Backup Page**. Create a dedicated API token with Workers Scripts Edit for the selected account and Workers Routes Edit plus Zone Read for the selected zone. Keep the token private and enter it only in LumaShow.
-3. Select **Connect Cloudflare Account**, then **Publish Backup Page**. Leave existing manually deployed backups under manual management.
-4. Check the status and select **Test Internet Outage** to preview the backup without interrupting the tunnel. Enable automatic sync if you want saved welcome page changes published. Verify on a test hostname before using it at an event.
+Already published with Beta 10? Open **Website & Phone → Welcome Page → Cloudflare Backup Page** and go straight to **Test Internet Outage**. Existing manual deployments can use **Test offline fallback** in the manual setup section.
+
+1. **Prepare the site.** Use a working proxied guest hostname. Save the domain and guest address under **Website & Phone → Permanent addresses** and run **Check public website**. Under **Welcome Page**, select **Show the welcome page when no experience is live** and **Prepare an offline fallback for Cloudflare**. Customize the public message, image and links. Choose **Save welcome page**. Open **Cloudflare Backup Page → Connect Cloudflare Account → Create token in Cloudflare**. In [API tokens](https://dash.cloudflare.com/profile/api-tokens), choose **Create Token**, name it LumaShow Backup Page and select **Start from scratch**. Use Next and Back in LumaShow as you work.
+2. **Account policy.** Include only the account that owns the zone. Expand **Developer Platform → Workers** and select **Admin**. Leave the separate legacy Workers Scripts row unchecked. [Workers Admin](https://developers.cloudflare.com/workers/authorization/workers/) permits creating and deleting Workers across this account. Choose manual deployment if you prefer to avoid granting this access.
+3. **Zone policy.** Choose **Add new policy → Zone → Include → Specific zone**. For requests.example.com choose example.com. Select **Developer Platform → Workers Routes → Edit** and **DNS & Zones → Zone → Read**. Leave DNS editing unchecked. Choose an expiration, set a renewal reminder and review the three permissions before creating the token.
+4. **Connect.** Copy the token privately into LumaShow and select **Connect Cloudflare Account**. Never share the token or use a global key or tunnel token. The desktop app encrypts the token locally and excludes it from backups. Use **I have a token** to skip the instructions.
+5. **Publish.** With live playback off, confirm the guest address and select **Publish Backup Page**. Confirm the upload, then select **Refresh status**. Publication creates a dedicated Worker and an exact guest root route. Leave your tunnel and DNS unchanged. If setup is incomplete, check the account, zone, token expiration and permissions. Resolve existing route conflicts before retrying. Avoid deleting unrelated Workers.
+6. **Test and sync.** After successful publication, **Test Internet Outage** requests the backup through the public guest address without stopping the tunnel. Beta 11 verifies the returned content and opens a temporary local snapshot in your default browser with a verification banner. The result also appears in the app. If verification fails, check the guest root route, republish saved changes, allow time for deployment and retry. The preview link expires after one minute. Run the test again for a fresh copy.
+
+![Browser preview with a verification banner above the welcome message](images/outage-preview.png)
+
+**Automatic sync** is unavailable until publication succeeds. Enable it to upload saved welcome page changes when live playback is off. If changes are pending, publish again outside live playback.
+
+**Real outage check.** During downtime, quit LumaShow on a test system and visit the guest root on a phone using cellular data. Verify the backup, restart LumaShow and confirm the normal site returns. Visitors need internet access. The backup cannot accept requests.
+
+**Removal.** Disabling the local page leaves the cloud copy available. Before retiring or changing the guest hostname, stop live playback, choose **Remove Backup Page**, disconnect the account and revoke the unused token in Cloudflare.
 
 ### Manual alternative
 
