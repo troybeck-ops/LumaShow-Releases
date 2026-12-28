@@ -4,21 +4,27 @@
 
 **Your Show. Your Choice.** Give visitors a QR code, let them pick a light show from their phones, and run requests one at a time through IllumiBot. Guests need no account. You can build and rehearse your first experience entirely on your computer.
 
-## Download 2.0.0-beta.8
+## Download 2.0.0-beta.9
 
 | Computer | Installer |
 | --- | --- |
-| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.8/LumaShow-2.0.0-beta.8-Mac-Apple-Silicon.dmg) |
-| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.8/LumaShow-2.0.0-beta.8-Mac-Intel.dmg) |
-| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.8/LumaShow-2.0.0-beta.8-Windows-Setup.exe) |
+| Mac with Apple silicon | [Download Apple silicon DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.9/LumaShow-2.0.0-beta.9-Mac-Apple-Silicon.dmg) |
+| Mac with Intel processor | [Download Intel DMG](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.9/LumaShow-2.0.0-beta.9-Mac-Intel.dmg) |
+| Windows x64 or ARM64 | [Download Windows Setup](https://github.com/troybeck-ops/LumaShow-Releases/releases/download/v2.0.0-beta.9/LumaShow-2.0.0-beta.9-Windows-Setup.exe) |
 
 On a Mac, open **Apple menu → About This Mac** and check the chip or processor. Upgrading? Back up your existing setup before opening this prerelease. The Mac apps are ad hoc signed and lack Apple notarization. Windows Setup is unsigned. Keep operating system protections enabled.
 
-[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.8) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
+[Setup guide](START-HERE.md) · [Release notes and SHA-256 checksums](https://github.com/troybeck-ops/LumaShow-Releases/releases/tag/v2.0.0-beta.9) · [Report a problem](https://github.com/troybeck-ops/LumaShow-Releases/issues/new/choose)
 
 GitHub’s automatic “Source code” archives contain this public documentation. Use the installers above to get LumaShow.
 
-### New in Beta 8 · A welcome between shows
+### New in Beta 9 · Open Local Guest Website
+
+Select **Website & Phone → Open Local Guest Website** to see your saved welcome page in your default browser. No domain, Cloudflare connection or Terminal command is required.
+
+When an experience is live, the same button opens a read-only copy of the guest catalog. Local visitors cannot submit requests or trigger shows. Keep using your public guest link and QR code for visitors on other devices.
+
+### A welcome between shows
 
 Your guest QR code can stay on the sign year-round. While LumaShow runs, the guest address displays a customizable welcome page whenever an experience is offline. Go Live switches to the show catalog. Only live experiences can accept requests.
 

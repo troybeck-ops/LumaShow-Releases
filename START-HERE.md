@@ -1,6 +1,6 @@
 # Getting started with LumaShow Control Center 2.0
 
-[Download 2.0.0-beta.8](README.md#download-200-beta8) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
+[Download 2.0.0-beta.9](README.md#download-200-beta9) · [Rehearse locally](#build-and-rehearse) · [Go live](#launch-and-operate) · [Phone dashboard](#experimental-phone-dashboard)
 
 Screenshots use fictional shows and sample settings. Use your own controller details and domain.
 
@@ -70,6 +70,14 @@ Use **Website & Phone → Check public website** to verify the guest address. On
 For a new, locally managed tunnel, install cloudflared in the standard Homebrew, /usr/local/bin or Windows Program Files/cloudflared directory. Expand **Set up a dedicated local tunnel** and follow the commands. Use the ID of the new tunnel with its local credentials file in your home .cloudflared folder. Use the generated DNS commands only for unused addresses. Do not share credentials. Configure phone protection before connecting the owner address.
 
 LumaShow writes its own routing file. After changing guest addresses or phone access, turn the connector off, save, wait for it to stop, then turn it back on. Update DNS separately. The retry option restarts a stopped process up to five times. Registration alone does not verify a guest website.
+
+## Open the local guest website
+
+1. In **Website & Phone → Welcome Page**, save any edits. Leave the welcome page enabled to see it between shows.
+2. Choose **Open Local Guest Website** under **Website & Phone**. LumaShow opens `http://127.0.0.1:8789/` in the default browser on this computer. You can use this before setting up a domain or Cloudflare.
+3. During a live experience the local page displays the catalog with requests disabled. To verify the public route separately, choose **Check public website** and test the public QR code on a phone using mobile data.
+
+If port 8789 is unavailable, check for another running copy of LumaShow. Keep the app open while viewing the local page.
 
 ## Welcome page
 
